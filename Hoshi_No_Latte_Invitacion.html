@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoshi No Latte — El deleite prohibido</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+:root{
+  --white:#fffdfd; --cream:#fff8f8; --blush:#f7d9e3; --pink:#e7a9bd;
+  --rose:#b96d89; --darkrose:#7e5267; --sage:#dce9df; --green:#91ae9c;
+  --ink:#4e4248; --gold:#c7a778;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);font-family:Montserrat,sans-serif;
+  background:linear-gradient(135deg,#fff 0%,#fff7fa 52%,#eff7f1 100%);
+}
+.page{display:none;min-height:100vh;padding:42px 6vw 70px;position:relative;overflow:hidden}
+.page.active{display:block}
+.decor{position:absolute;border-radius:50%;pointer-events:none;opacity:.35}
+.d1{width:320px;height:320px;right:-100px;bottom:-100px;background:radial-gradient(circle,#e8b4c7 0 8%,transparent 9%),radial-gradient(circle,#bfd8c7 0 7%,transparent 8%);background-size:42px 42px}
+.d2{width:260px;height:260px;left:-110px;top:30px;background:radial-gradient(circle,#c9dfd0 0 8%,transparent 9%);background-size:38px 38px}
+h1,h2,h3{font-family:"DM Serif Display",serif;font-weight:400}
+.cover{display:flex;align-items:center;justify-content:center;text-align:center;padding:25px}
+.scene{width:min(900px,100%)}
+.logo{font-size:12px;font-weight:700;letter-spacing:6px;color:var(--darkrose)}
+.cover h1{font-size:clamp(45px,8vw,82px);margin:10px 0 3px;color:var(--darkrose)}
+.tagline{font-size:13px;letter-spacing:2px;color:#967684}
+.envelope-area{height:410px;display:flex;align-items:center;justify-content:center;perspective:1200px}
+.envelope{
+  width:min(560px,90vw);height:280px;position:relative;
+  filter:drop-shadow(0 22px 28px rgba(126,82,103,.2));cursor:pointer;
+}
+.env-back{position:absolute;inset:0;background:#fff;border:1px solid #e8d4dc;border-radius:10px}
+.letter{
+  position:absolute;z-index:3;left:8%;right:8%;top:16%;height:72%;
+  background:#fffefa;border:1px solid #e8dfe0;padding:27px 25px;
+  border-radius:4px;box-shadow:0 5px 20px #8b617020;
+  transform:translateY(0);
+  transition:1s cubic-bezier(.2,.8,.2,1);
+}
+.flap{
+  position:absolute;z-index:6;top:0;left:0;width:100%;height:59%;
+  background:linear-gradient(145deg,#f8dfe7,#f0c7d4);
+  clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;
+  transition:1s cubic-bezier(.2,.8,.2,1);
+}
+.pocket{
+  position:absolute;z-index:5;left:0;bottom:0;width:100%;height:59%;
+  background:linear-gradient(145deg,#fcebf0,#f5d9e3);
+  clip-path:polygon(0 100%,0 0,50% 70%,100% 0,100% 100%);
+  border-radius:0 0 10px 10px;
+}
+.seal{
+  position:absolute;z-index:8;left:50%;top:51%;transform:translate(-50%,-50%);
+  width:62px;height:62px;border-radius:50%;display:grid;place-items:center;
+  color:#fff;background:var(--rose);font-size:25px;
+  box-shadow:0 6px 17px #9f5d7838;transition:.5s;
+}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .letter{transform:translateY(-150px);z-index:9}
+.envelope.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+.letter .welcome{font-size:18px;line-height:1.7;color:var(--darkrose);margin:13px auto 18px;max-width:520px}
+.cta{
+  border:0;border-radius:999px;background:var(--darkrose);color:#fff;
+  padding:12px 29px;cursor:pointer;box-shadow:0 8px 20px #7e526733;
+  transition:.25s;font-weight:600;letter-spacing:.5px;
+}
+.cta:hover{transform:translateY(-2px);background:#a5637e}
+.cover-hint{font-size:11px;letter-spacing:2px;color:#997987;margin-top:5px}
+.header{text-align:center;max-width:850px;margin:0 auto}
+.kicker{text-transform:uppercase;letter-spacing:4px;font-size:10px;font-weight:700;color:var(--green)}
+.header h2{font-size:clamp(42px,7vw,70px);color:var(--darkrose);margin:7px 0}
+.header p{font-size:14px;line-height:1.8;color:#746970}
+.cards{
+  max-width:1100px;margin:38px auto;display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:19px;
+}
+.card{
+  background:rgba(255,255,255,.88);border:1px solid #eadce1;border-radius:22px;
+  padding:25px;box-shadow:0 13px 35px #8a62700d;position:relative;
+}
+.card:after{content:"✿";position:absolute;right:18px;top:14px;color:#a7c1ae;font-size:19px}
+.card h3{font-size:27px;color:var(--rose);margin:0 0 10px}
+.card p{font-size:13.5px;line-height:1.75;margin:0}
+.card strong{color:var(--darkrose)}
+.nav-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:30px}
+.secondary{
+  border:1px solid #ddc7d0;background:#fff;color:var(--darkrose);
+  border-radius:999px;padding:11px 23px;cursor:pointer
+}
+.cafe-note{
+  max-width:850px;margin:38px auto 0;padding:22px 28px;border-radius:24px;
+  background:linear-gradient(135deg,#fff,#f3f8f4);border:1px solid #dce7df;
+  text-align:center;line-height:1.8;font-size:13px
+}
+@media(max-width:720px){
+  .cards{grid-template-columns:1fr}
+  .page{padding:34px 5vw 55px}
+  .envelope{height:235px}
+  .envelope-area{height:360px}
+  .letter{padding:17px 14px}
+  .letter .welcome{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<section id="cover" class="page active cover">
+  <div class="decor d1"></div><div class="decor d2"></div>
+  <div class="scene">
+    <div class="logo">HOSHI NO LATTE</div>
+    <h1>El deleite prohibido</h1>
+    <div class="tagline">Una invitación al rincón donde florecen los instintos.</div>
+
+    <div class="envelope-area">
+      <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="env-back"></div>
+
+        <div class="letter">
+          <div class="kicker">Una pequeña invitación</div>
+          <div class="welcome">
+            Bienvenido a Hoshi No Latte.<br>
+            Un espacio donde el arte culinario se fusiona con los instintos más profundos.
+          </div>
+          <button class="cta" onclick="event.stopPropagation(); go('cake')">Seguir</button>
+        </div>
+
+        <div class="flap"></div>
+        <div class="pocket"></div>
+        <div class="seal">✿</div>
+      </div>
+    </div>
+    <div class="cover-hint">TOCA EL SOBRE PARA ABRIR LA INVITACIÓN</div>
+  </div>
+</section>
+
+<!-- CAKEVERSE: SECCIÓN INDEPENDIENTE -->
+<section id="cake" class="page">
+  <div class="decor d1"></div><div class="decor d2"></div>
+  <header class="header">
+    <div class="kicker">Hoshi No Latte · Parte trasera</div>
+    <h2>Cakeverse</h2>
+    <p>
+      La parte trasera del café está reservada para Cakes y Forks.
+      Es un espacio diseñado para quienes buscan recuperar los sentidos
+      y descubrir sabores que no existen para el resto del mundo.
+    </p>
+  </header>
+
+  <div class="cards">
+    <article class="card"><h3>Forks</h3><p>Personas que pierden el gusto y olfato. Solo los recuperan cerca de un Cake. Si no controlan su impulso pueden obsesionarse, pero la mayoría vive en calma.</p></article>
+    <article class="card"><h3>Cakes</h3><p>Emiten un aroma y sabor únicos que solo perciben los Forks. Ni ellos mismos lo saben hasta que un Fork se los dice.</p></article>
+    <article class="card"><h3>Piscolabis</h3><p>El “cake destinado”. Cuando un Fork lo encuentra, solo puede percibir el sabor de ese Cake. Juntos alcanzan el Umami, un sabor indescriptible que sella su unión. Solo ellos pueden percibirlo.</p></article>
+    <article class="card"><h3>Degustación</h3><p>Época de mayor apetito en los Forks. Sienten un fuerte deseo de seducir Cakes, pero no ejercen influencia sobre ellos.</p></article>
+    <article class="card"><h3>Sabores</h3><p><strong>Dulce:</strong> gentil/hogareño · <strong>Salado:</strong> analítico/honesto · <strong>Picante:</strong> sensual/competitivo · <strong>Ácido:</strong> vivaz/emotivo · <strong>Amargo:</strong> superficial/serio.</p></article>
+    <article class="card"><h3>Umami</h3><p>El sabor indescriptible que alcanzan el Fork y su Piscolabis. Es una experiencia sensorial única que solo ambos pueden percibir y que sella su unión.</p></article>
+  </div>
+
+  <div class="cafe-note">
+    <strong>Parte trasera.</strong> Zona exclusiva para Cakes, diseñada para atender a los Forks.
+    Los empleados tienen acceso libre; otros clientes solo entran con un Fork o personal autorizado.
+  </div>
+
+  <div class="nav-actions">
+    <button class="cta" onclick="go('garden')">Explorar Gardenverse →</button>
+    <button class="secondary" onclick="go('cover')">← Volver a la invitación</button>
+  </div>
+</section>
+
+<!-- GARDENVERSE -->
+<section id="garden" class="page">
+  <div class="decor d1"></div><div class="decor d2"></div>
+  <header class="header">
+    <div class="kicker">Hoshi No Latte · Parte frontal</div>
+    <h2>Gardenverse</h2>
+    <p>
+      La zona abierta de la cafetería floral. Aquí cualquiera puede pedir café
+      y alimentos convencionales mientras los Floricultores atienden a los Come Flores.
+    </p>
+  </header>
+
+  <div class="cards">
+    <article class="card"><h3>Floricultores</h3><p>Producen flores por piel, lágrimas o cabello de forma involuntaria. Son frágiles y necesitan nutrientes. Los fluidos de su pareja Come Flores alivian el dolor y evitan la desnutrición.</p></article>
+    <article class="card"><h3>Come Flores</h3><p>Se alimentan de esas flores. Ganan vitalidad y estabilidad emocional. Prefieren las de su Floricultor vinculado y pueden volverse dependientes.</p></article>
+    <article class="card"><h3>Boutonniere</h3><p>Vínculo romántico/matrimonial. El Come Flores ofrece una “rosa de vida”; si el Floricultor acepta, el otro quita la espina como símbolo de entrega.</p></article>
+    <article class="card"><h3>Lapel / Butonia</h3><p>Términos cariñosos tras el vínculo. Lapel es el Come Flores para el Floricultor; Butonia es el Floricultor para el Come Flores.</p></article>
+    <article class="card"><h3>Bouquet</h3><p>El Come Flores presume a su pareja colocando su flor en la solapa, como símbolo visible del vínculo que comparten.</p></article>
+    <article class="card"><h3>Ruin</h3><p>Quien perdió su Boutonniere por separación o muerte.</p></article>
+  </div>
+
+  <div class="cafe-note">
+    <strong>Parte frontal.</strong> Abierta a todos, con un ambiente cálido, accesible y sin restricciones.
+    El servicio lo brindan los Floricultores, atendiendo también a los Come Flores.
+  </div>
+
+  <div class="nav-actions">
+    <button class="cta" onclick="go('dynamics')">Dinámica clave →</button>
+    <button class="secondary" onclick="go('cake')">← Ver Cakeverse</button>
+  </div>
+</section>
+
+<!-- DINÁMICA CLAVE: SOLO GARDENVERSE -->
+<section id="dynamics" class="page">
+  <div class="decor d1"></div><div class="decor d2"></div>
+  <header class="header">
+    <div class="kicker">Gardenverse · Dinámica clave</div>
+    <h2>Dinámica clave</h2>
+    <p>
+      Fenómenos, estados y formas de intercambio que definen la relación
+      entre Floricultores y Come Flores.
+    </p>
+  </header>
+
+  <div class="cards">
+    <article class="card"><h3>Jardinería</h3><p>Si el Floricultor no recibe atención íntima, produce flores en exceso, se debilita y su aroma invita al Come Flores. Es señal de falta de afecto.</p></article>
+    <article class="card"><h3>Atasco Floral</h3><p>Bloqueo emocional que detiene la producción de flores. Provoca dolor, náuseas y, si persiste, pérdida de conciencia y Vegetación.</p></article>
+    <article class="card"><h3>Vegetación</h3><p>Estado crítico donde el Floricultor colapsa y su cuerpo tiende a transformarse en planta. Se puede revertir con los cuidados correctos.</p></article>
+    <article class="card"><h3>Hortensia</h3><p>Equilibrio cuando el Come Flores consume flores de forma constante. Minimiza el dolor del Floricultor y genera euforia mutua.</p></article>
+    <article class="card"><h3>Edén</h3><p>Relación perfecta y armoniosa entre ambos.</p></article>
+    <article class="card"><h3>Come Lotos</h3><p>Quien se entrega al placer y lujo en lugar de lo práctico.</p></article>
+    <article class="card"><h3>Muérdago / Albatros / Neptuno</h3><p>Tipos de intercambios y dinámicas no exclusivas entre Come Flores y Floricultores.</p></article>
+    <article class="card"><h3>Arreglo</h3><p>Un humano común puede adaptarse al vínculo por el afecto constante.</p></article>
+    <article class="card"><h3>Todas las combinaciones</h3><p>Son posibles: Floricultor × Floricultor, Come Flores × Floricultor, Come Flores × Come Flores e incluso con personas ordinarias.</p></article>
+  </div>
+
+  <div class="cafe-note">
+    ✿ <strong>El jardín no tiene una sola forma.</strong><br>
+    Cada vínculo puede florecer de una manera diferente.
+  </div>
+
+  <div class="nav-actions">
+    <button class="cta" onclick="go('garden')">← Volver al Gardenverse</button>
+  </div>
+</section>
+
+<script>
+function openLetter(){
+  document.getElementById('envelope').classList.add('open');
+}
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
